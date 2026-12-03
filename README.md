@@ -2,7 +2,7 @@
 
 Calm, private browser tools for everyday files. Open a file once, work on it here. No uploads, no sign-up.
 
-**Live site:** https://tanyazanzad.github.io/calma/
+**Live site:** https://tanyazanzad.github.io/Calma/
 
 ## What works today
 
@@ -44,10 +44,5 @@ Files are read by your browser tab only. The tools make no network requests of t
 - [ ] Offline support (PWA)
 - [ ] Automated tests and accessibility audit
 
-## Run locally
 
-Download `index.html` and open it in a browser. No build step.
-
-## License
-
-MIT
+Still building one thing at a time.

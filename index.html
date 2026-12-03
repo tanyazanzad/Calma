@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calma – quiet, private tools for everyday files</title>
+<meta name="description" content="Small, honest tools that run in your browser. Your files stay on your device.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f3ee;--surf:#fffdf9;--ink:#27241f;--mut:#6b655c;--line:#e4ded3;--acc:#3f6b5a;--acc2:#e3ece6;--clay:#a8643f;--err:#a33a2f;--r:16px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1916;--surf:#232119;--ink:#efeae0;--mut:#a39c8f;--line:#35322a;--acc:#8fc2ab;--acc2:#2a3a33;--clay:#d89a76;--err:#f08a7e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1916;--surf:#232119;--ink:#efeae0;--mut:#a39c8f;--line:#35322a;--acc:#8fc2ab;--acc2:#2a3a33;--clay:#d89a76;--err:#f08a7e;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0}
+.brand{font-family:Fraunces,Georgia,serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:8px 14px;cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--acc)}.btn:active{transform:scale(.98)}
+.btn.p{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+kbd{font:500 12px Inter;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mut)}
+.hero{padding:44px 0 24px;max-width:640px}
+.hero h1{font-size:clamp(32px,5vw,46px);line-height:1.12}
+.hero p{color:var(--mut);margin:14px 0 0}
+.search{margin-top:22px;width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:14px 18px;border-radius:14px;color:var(--mut)}
+.drop{margin:28px 0;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--surf);padding:28px;text-align:center;transition:border-color .2s,background .2s}
+.drop.on{border-color:var(--acc);background:var(--acc2)}
+.drop strong{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:20px}
+.drop p{margin:6px 0 14px;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{background:var(--acc2);color:var(--ink);border:0;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;text-decoration:none}
+h2{font-size:22px;margin:36px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:block;text-decoration:none;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:transform .18s,border-color .18s;animation:rise .4s both}
+.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.card b{display:block;font-weight:600}.card span{color:var(--mut);font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cats button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stat{color:var(--mut);font-size:14px}
+.priv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.priv div{padding:16px;border-radius:var(--r);background:var(--acc2)}
+.priv b{display:block;margin-bottom:4px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:500}
+details p{color:var(--mut);margin:8px 0 0}
+footer{padding:40px 0;color:var(--mut);font-size:14px}
+/* tool view */
+.tool{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:8px 0 24px}
+.crumb{font-size:14px;color:var(--mut);margin-top:8px}
+textarea,input[type=text],input[type=number],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:150px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+.row>*{flex:0 0 auto}.row .f{flex:1 1 140px}
+.msg{font-size:14px;margin-top:8px;min-height:20px}.msg.err{color:var(--err)}.msg.ok{color:var(--acc)}
+.big{font-family:Fraunces,Georgia,serif;font-size:28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+.stats div{background:var(--bg);border-radius:12px;padding:12px}.stats small{color:var(--mut);display:block}
+/* palette */
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surf);color:var(--ink);padding:0;width:min(560px,92vw);margin-top:12vh;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,18,14,.4);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:scale(.97) translateY(-6px)}}
+#q{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;background:none;font-size:17px}
+#res{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+#res li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+#res li[aria-selected=true]{background:var(--acc2)}#res small{color:var(--mut)}
+.reduce *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+  <a class="brand" href="#" aria-label="Calma home"><span class="dot"></span>Calma</a><span class="sp"></span>
+  <button class="btn" id="mot" aria-pressed="false" title="Turn off nonessential animation">Motion: on</button>
+  <button class="btn" id="th" aria-label="Toggle colour theme">Theme</button>
+</header>
+<main id="main"></main>
+<footer>
+  <p><b>Calma</b> – <span id="fc"></span> working tools. Files you open are read by this tab only; the tools in this build make no network requests of their own. Fonts load from Google Fonts. Nothing is stored unless you choose to.</p>
+</footer>
+</div>
+<dialog id="pal" aria-label="Search tools">
+  <input id="q" type="text" placeholder="Search tools or describe a task…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="res">
+  <ul id="res" role="listbox"></ul>
+</dialog>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S={file:null}; // shared workspace file: open once, reuse across tools
+const dl=(blob,name)=>{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+const say=(r,t,k)=>{const m=$(".msg",r);m.textContent=t;m.className="msg "+(k||"")};
+const kb=n=>n>1048576?(n/1048576).toFixed(2)+" MB":(n/1024).toFixed(1)+" KB";
+const copyBtn=(r,sel)=>$("[data-copy]",r)?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(sel,r).value);say(r,"Copied.","ok")}catch{say(r,"Copy was blocked by the browser. Select the text and copy manually.","err")}});
+
+/* ---------- registry: single source of truth ---------- */
+const TOOLS=[
+{id:"json",name:"JSON formatter",cat:"Developer",desc:"Validate, format or minify JSON with clear error positions.",al:"pretty print beautify validate minify lint",kinds:["json","text"],
+ ui:`<textarea id="i" aria-label="JSON input" placeholder='{"hello":"world"}'></textarea><div class="row"><button class="btn p" data-a="f">Format</button><button class="btn" data-a="m">Minify</button><button class="btn" data-copy>Copy</button></div><textarea id="o" readonly aria-label="Result"></textarea><div class="msg" role="status"></div>`,
+ init(r){const run=m=>{const v=$("#i",r).value;if(!v.trim())return say(r,"Paste some JSON first.","err");try{const j=JSON.parse(v);$("#o",r).value=JSON.stringify(j,null,m?0:2);say(r,"Valid JSON.","ok")}catch(e){say(r,"Invalid JSON: "+e.message+". Check for trailing commas or unquoted keys.","err")}};
+  $$("[data-a]",r).forEach(b=>b.onclick=()=>run(b.dataset.a==="m"));copyBtn(r,"#o");
+  if(S.file&&/json|text/.test(S.file.type+S.file.name))S.file.text().then(t=>$("#i",r).value=t)}},
+{id:"base64",name:"Base64 encode / decode",cat:"Developer",desc:"Convert text to and from Base64 (UTF-8 safe).",al:"encode decode b64",kinds:["text"],
+ ui:`<textarea id="i" aria-label="Input"></textarea><div class="row"><button class="btn p" data-a="e">Encode</button><button class="btn" data-a="d">Decode</button><button class="btn" data-copy>Copy</button></div><textarea id="o" readonly aria-label="Result"></textarea><div class="msg" role="status"></div>`,
+ init(r){$$("[data-a]",r).forEach(b=>b.onclick=()=>{const v=$("#i",r).value;if(!v)return say(r,"Enter some text first.","err");try{if(b.dataset.a==="e"){const by=new TextEncoder().encode(v);let s="";by.forEach(c=>s+=String.fromCharCode(c));$("#o",r).value=btoa(s)}else{const s=atob(v.trim());$("#o",r).value=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0)))}say(r,"Done.","ok")}catch{say(r,"That isn’t valid Base64 (or isn’t UTF-8 text).","err")}});copyBtn(r,"#o")}},
+{id:"words",name:"Word counter",cat:"Text",desc:"Words, characters, sentences and reading time as you type.",al:"count characters length reading time",kinds:["text"],
+ ui:`<textarea id="i" aria-label="Text to count" placeholder="Type or paste text…"></textarea><div class="stats" aria-live="polite" id="s"></div>`,
+ init(r){const f=()=>{const t=$("#i",r).value,w=(t.match(/\S+/g)||[]).length;const x={Words:w,Characters:t.length,"No spaces":t.replace(/\s/g,"").length,Sentences:(t.match(/[^.!?]+[.!?]+/g)||[]).length,"Reading time":Math.max(w?1:0,Math.round(w/230))+" min"};$("#s",r).innerHTML=Object.entries(x).map(([k,v])=>`<div><small>${k}</small><span class="big">${v}</span></div>`).join("")};$("#i",r).oninput=f;f();
+  if(S.file&&S.file.type.startsWith("text"))S.file.text().then(t=>{$("#i",r).value=t;f()})}},
+{id:"case",name:"Case converter",cat:"Text",desc:"UPPER, lower, Title, camelCase, snake_case and kebab-case.",al:"uppercase lowercase capitalize camel snake kebab",kinds:["text"],
+ ui:`<textarea id="i" aria-label="Text"></textarea><div class="row" id="b"></div><div class="msg" role="status"></div>`,
+ init(r){const w=t=>t.toLowerCase().match(/[a-z0-9]+/g)||[];const C={UPPER:t=>t.toUpperCase(),lower:t=>t.toLowerCase(),Title:t=>t.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase()),Sentence:t=>t.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),camelCase:t=>w(t).map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x).join(""),snake_case:t=>w(t).join("_"),"kebab-case":t=>w(t).join("-")};
+  $("#b",r).innerHTML=Object.keys(C).map(k=>`<button class="btn">${k}</button>`).join("");$$("#b button",r).forEach(b=>b.onclick=()=>{const i=$("#i",r);i.value=C[b.textContent](i.value);say(r,"Converted to "+b.textContent+".","ok")})}},
+{id:"password",name:"Password generator",cat:"Security",desc:"Strong random passwords made with your browser’s secure random source.",al:"random secure strong generate",kinds:[],
+ ui:`<div class="row"><label class="f">Length: <b id="n">20</b><input id="l" type="range" min="8" max="64" value="20" style="width:100%"></label></div><div class="row"><label><input type="checkbox" id="u" checked> A–Z</label><label><input type="checkbox" id="d" checked> 0–9</label><label><input type="checkbox" id="y" checked> Symbols</label></div><input id="o" type="text" readonly aria-label="Generated password"><div class="row"><button class="btn p" id="g">Generate</button><button class="btn" data-copy>Copy</button></div><div class="msg" role="status"></div>`,
+ init(r){const g=()=>{let a="abcdefghijklmnopqrstuvwxyz";if($("#u",r).checked)a+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";if($("#d",r).checked)a+="0123456789";if($("#y",r).checked)a+="!@#$%^&*()-_=+[]{};:,.?";const n=+$("#l",r).value,lim=Math.floor(4294967296/a.length)*a.length,out=[];while(out.length<n){const v=crypto.getRandomValues(new Uint32Array(n))[0];if(v<lim)out.push(a[v%a.length])}$("#o",r).value=out.join("");$("#n",r).textContent=n;say(r,"About "+Math.round(n*Math.log2(a.length))+" bits of entropy.","ok")};
+  $$("input",r).forEach(i=>i.oninput=g);$("#g",r).onclick=g;g();copyBtn(r,"#o")}},
+{id:"uuid",name:"UUID generator",cat:"Developer",desc:"Generate random version 4 UUIDs in bulk.",al:"guid unique id identifier",kinds:[],
+ ui:`<div class="row"><label>How many <input id="c" type="number" min="1" max="500" value="5"></label><button class="btn p" id="g">Generate</button><button class="btn" data-copy>Copy</button></div><textarea id="o" readonly aria-label="UUIDs"></textarea><div class="msg" role="status"></div>`,
+ init(r){const g=()=>{const c=Math.min(500,Math.max(1,+$("#c",r).value||1));$("#o",r).value=Array.from({length:c},()=>crypto.randomUUID()).join("\n");say(r,c+" generated.","ok")};$("#g",r).onclick=g;g();copyBtn(r,"#o")}},
+{id:"hash",name:"Hash generator",cat:"Security",desc:"SHA-1, SHA-256, SHA-384 and SHA-512 of text or a file.",al:"sha checksum digest integrity verify",kinds:["any"],
+ ui:`<textarea id="i" aria-label="Text to hash" placeholder="Type text, or choose a file below…"></textarea><div class="row"><input type="file" id="f" aria-label="File to hash"><select id="a" aria-label="Algorithm" class="f"><option>SHA-256</option><option>SHA-1</option><option>SHA-384</option><option>SHA-512</option></select><button class="btn p" id="g">Hash</button><button class="btn" data-copy>Copy</button></div><textarea id="o" readonly aria-label="Digest" style="min-height:70px"></textarea><div class="msg" role="status"></div>`,
+ init(r){const g=async()=>{const f=$("#f",r).files[0]||S.file,buf=f&&!$("#i",r).value?await f.arrayBuffer():new TextEncoder().encode($("#i",r).value);if(!buf.byteLength)return say(r,"Enter text or choose a file.","err");const d=await crypto.subtle.digest($("#a",r).value,buf);$("#o",r).value=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");say(r,"Hashed locally"+(f&&!$("#i",r).value?" – "+f.name:"")+".","ok")};$("#g",r).onclick=g;copyBtn(r,"#o")}},
+{id:"units",name:"Unit converter",cat:"Utilities",desc:"Length, mass and temperature, with live results.",al:"convert metric imperial km miles kg lb celsius fahrenheit",kinds:[],
+ ui:`<div class="row"><select id="t" class="f" aria-label="Quantity"><option value="len">Length</option><option value="mass">Mass</option><option value="temp">Temperature</option></select></div><div class="row"><input id="v" type="number" value="1" class="f" aria-label="Value"><select id="a" class="f" aria-label="From"></select><select id="b" class="f" aria-label="To"></select></div><div class="big" id="o" aria-live="polite"></div>`,
+ init(r){const U={len:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,yd:.9144,ft:.3048,in:.0254},mass:{kg:1,g:.001,mg:1e-6,lb:.45359237,oz:.028349523125},temp:{C:0,F:0,K:0}};
+  const fill=()=>{const k=Object.keys(U[$("#t",r).value]);$("#a",r).innerHTML=$("#b",r).innerHTML=k.map(x=>`<option>${x}</option>`).join("");$("#b",r).selectedIndex=1;f()};
+  const f=()=>{const t=$("#t",r).value,v=+$("#v",r).value,a=$("#a",r).value,b=$("#b",r).value;let o;if(t==="temp"){const c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;o=b==="C"?c:b==="F"?c*9/5+32:c+273.15}else o=v*U[t][a]/U[t][b];$("#o",r).textContent=`${v} ${a} = ${+o.toPrecision(8)} ${b}`};
+  $("#t",r).onchange=fill;$$("input,select",r).forEach(e=>e.oninput=f);fill()}},
+{id:"image-compress",name:"Image compressor & resizer",cat:"Images",desc:"Shrink photos by lowering quality or size. Re-encoding also strips EXIF and GPS data.",al:"make image smaller reduce size photo jpeg webp resize shrink metadata exif",kinds:["image"],
+ ui:`<div class="row"><input type="file" id="f" accept="image/png,image/jpeg,image/webp" aria-label="Image file"></div><div class="row"><label class="f">Quality <b id="qv">75</b>%<input id="q" type="range" min="10" max="100" value="75" style="width:100%"></label><label class="f">Max width (px)<input id="w" type="number" min="16" placeholder="original"></label><select id="m" aria-label="Output format"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option></select></div><div class="row"><button class="btn p" id="g">Compress</button><button class="btn" id="d" disabled>Download</button></div><div class="stats" id="s"></div><div class="msg" role="status"></div>`,
+ init(r){let blob,name,ctrl=0;const run=async()=>{const f=$("#f",r).files[0]||(S.file&&S.file.type.startsWith("image/")?S.file:null);if(!f)return say(r,"Choose an image first (PNG, JPEG or WebP).","err");if(f.size>40*1048576)return say(r,"That file is over 40 MB, which may exhaust browser memory. Try a smaller image.","err");const id=++ctrl;say(r,"Working…");try{const bm=await createImageBitmap(f),mw=+$("#w",r).value||bm.width,sc=Math.min(1,mw/bm.width),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);bm.close();const mime=$("#m",r).value;blob=await new Promise(ok=>c.toBlob(ok,mime,$("#q",r).value/100));if(id!==ctrl)return;if(!blob||blob.type!==mime)throw new Error("This browser can’t encode that format; try JPEG.");name=f.name.replace(/\.\w+$/,"")+"-small."+(mime==="image/webp"?"webp":"jpg");$("#s",r).innerHTML=[["Original",kb(f.size)],["Result",kb(blob.size)],["Saved",Math.max(0,Math.round(100-blob.size/f.size*100))+"%"],["Size",c.width+"×"+c.height]].map(([k,v])=>`<div><small>${k}</small><span class="big">${v}</span></div>`).join("");$("#d",r).disabled=false;say(r,blob.size>=f.size?"The result isn’t smaller; try lower quality or a smaller width.":"Done. Nothing left your device.",blob.size>=f.size?"err":"ok")}catch(e){say(r,"Couldn’t process this image: "+e.message+" It may be corrupted or an unsupported format.","err")}};
+  $("#q",r).oninput=()=>$("#qv",r).textContent=$("#q",r).value;$("#g",r).onclick=run;$("#d",r).onclick=()=>dl(blob,name)}}
+];
+const CATS=[...new Set(TOOLS.map(t=>t.cat))];
+const KIND=f=>/^image\//.test(f.type)?"image":/json/.test(f.type)||/\.json$/i.test(f.name)?"json":/^text\//.test(f.type)||/\.(txt|md|csv)$/i.test(f.name)?"text":"any";
+
+/* ---------- views ---------- */
+const main=$("#main");const favs=()=>JSON.parse((()=>{try{return localStorage.getItem("calma-recent")}catch{return null}})()||"[]");
+function home(filter="All"){
+ document.title="Calma – quiet, private tools for everyday files";
+ main.innerHTML=`<section class="hero"><h1>Small tools, done properly.</h1><p>Open a file once and work on it here. It’s read by this tab only; none of these tools send it anywhere.</p>
+ <button class="btn search" id="sb"><span>Search tools or describe a task</span><span class="sp"></span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl"} K</kbd></button></section>
+ <section class="drop" id="dz" aria-labelledby="dzt"><strong id="dzt">Drop a file to begin</strong><p>We’ll suggest tools that can actually handle it.</p><label class="btn p" style="display:inline-block;cursor:pointer">Choose a file<input type="file" id="pick" style="position:absolute;left:-9999px"></label><div class="chips" id="sug" aria-live="polite"></div></section>
+ <h2>All tools <span class="stat">· ${TOOLS.length} working across ${CATS.length} categories</span></h2>
+ <div class="cats" role="group" aria-label="Filter by category">${["All",...CATS].map(c=>`<button aria-pressed="${c===filter}" data-c="${c}">${c} · ${c==="All"?TOOLS.length:TOOLS.filter(t=>t.cat===c).length}</button>`).join("")}</div>
+ <div class="grid">${TOOLS.filter(t=>filter==="All"||t.cat===filter).map((t,i)=>`<a class="card" style="animation-delay:${i*30}ms" href="#${t.id}"><b>${t.name}</b><span>${t.desc}</span></a>`).join("")}</div>
+ <h2>What privacy means here</h2><div class="priv"><div><b>Local by design</b>Files are read with browser APIs in this tab. There is no upload endpoint.</div><div><b>No account</b>Nothing to sign in to, and no filenames or contents collected.</div><div><b>Nothing saved by default</b>History stays off unless you opt in. You can verify requests in your browser’s Network panel.</div></div>
+ <h2>Questions</h2><details><summary>Why so few tools?</summary><p>Each one here is built and checked. We’d rather ship ${TOOLS.length} that work than hundreds that don’t. The count above is computed from the tool registry.</p></details><details><summary>Does it work offline?</summary><p>Not yet. This build has no service worker, so I won’t claim it does.</p></details><details><summary>Which formats are supported?</summary><p>Images: PNG, JPEG and WebP in, WebP or JPEG out. Text and JSON: any plain text. Hashing: any file.</p></details>`;
+ $("#sb").onclick=()=>openPal();
+ $$(".cats button").forEach(b=>b.onclick=()=>home(b.dataset.c));
+ const dz=$("#dz"),take=f=>{if(!f)return;S.file=f;const k=KIND(f),m=TOOLS.filter(t=>t.kinds.includes(k)||t.kinds.includes("any"));$("#dzt").textContent=f.name+" · "+kb(f.size);$("#sug").innerHTML=m.map(t=>`<a class="chip" href="#${t.id}">${t.name}</a>`).join("")||"No tool here handles this file type yet."};
+ ["dragenter","dragover"].forEach(e=>dz.addEventListener(e,x=>{x.preventDefault();dz.classList.add("on")}));
+ ["dragleave","drop"].forEach(e=>dz.addEventListener(e,x=>{x.preventDefault();dz.classList.remove("on")}));
+ dz.addEventListener("drop",x=>take(x.dataTransfer.files[0]));$("#pick").onchange=e=>take(e.target.files[0]);
+ if(S.file)take(S.file);
+}
+function tool(t){
+ document.title=t.name+" – Calma";
+ const rel=TOOLS.filter(x=>x.cat===t.cat&&x.id!==t.id).slice(0,4);
+ main.innerHTML=`<nav class="crumb" aria-label="Breadcrumb"><a href="#">Tools</a> / ${t.cat}</nav><h1 style="margin:10px 0 4px;font-size:34px">${t.name}</h1><p class="stat" style="margin:0 0 14px">${t.desc} Runs entirely in this tab.</p><div class="tool">${t.ui}</div>${rel.length?`<h2 style="font-size:18px">Related</h2><div class="chips" style="justify-content:flex-start">${rel.map(x=>`<a class="chip" href="#${x.id}">${x.name}</a>`).join("")}</div>`:""}`;
+ t.init($(".tool"));$("h1").setAttribute("tabindex","-1");$("h1").focus({preventScroll:true});
+}
+function route(){const t=TOOLS.find(x=>x.id===location.hash.slice(1));t?tool(t):home();window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+$("#fc").textContent=TOOLS.length;
+
+/* ---------- command palette: fuzzy, alias-aware, typo tolerant, no external AI ---------- */
+const pal=$("#pal"),q=$("#q"),res=$("#res");let sel=0,list=[];
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+const STOP=new Set("my the a an to of for make how can i do me please into".split(" "));
+function score(t,s){const toks=s.toLowerCase().split(/\W+/).filter(x=>x&&!STOP.has(x));if(!toks.length)return 1;const hay=(t.name+" "+t.al+" "+t.desc+" "+t.cat).toLowerCase(),words=hay.split(/\W+/);let sc=0;for(const k of toks){if(hay.includes(k))sc+=t.name.toLowerCase().includes(k)?3:2;else if(k.length>3&&words.some(w=>Math.abs(w.length-k.length)<3&&lev(w,k)<=(k.length>6?2:1)))sc+=1;else if(/smaller|shrink|reduce/.test(k)&&/compress/.test(hay))sc+=2}return sc}
+function draw(){list=TOOLS.map(t=>[t,score(t,q.value)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);sel=0;res.innerHTML=list.map((t,i)=>`<li role="option" id="o${i}" aria-selected="${i===0}" data-i="${i}"><span>${t.name}</span><small>${t.cat}</small></li>`).join("")||`<li><small>No tool matches that yet. Try different words.</small></li>`}
+function openPal(){q.value="";draw();pal.showModal();q.focus()}
+function go(i){const t=list[i];if(t){pal.close();location.hash=t.id}}
+q.addEventListener("input",draw);
+q.addEventListener("keydown",e=>{if(!list.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+list.length)%list.length;$$("#res li").forEach((l,i)=>l.setAttribute("aria-selected",i===sel));$("#o"+sel).scrollIntoView({block:"nearest"})}if(e.key==="Enter")go(sel)});
+res.addEventListener("click",e=>{const l=e.target.closest("li[data-i]");if(l)go(+l.dataset.i)});
+pal.addEventListener("click",e=>{if(e.target===pal)pal.close()});
+addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.open?pal.close():openPal()}});
+
+/* ---------- theme & motion (in memory only; nothing persisted without consent) ---------- */
+$("#th").onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark"};
+$("#mot").onclick=e=>{const off=document.documentElement.classList.toggle("reduce");e.target.setAttribute("aria-pressed",off);e.target.textContent="Motion: "+(off?"off":"on")};
+route();
+</script>
+</body>
+</html>
